@@ -54,8 +54,78 @@
 
 .collection-list-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 20px;
+
+  @media (max-width: 900px) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+.collection-search {
+  flex: 1;
+  max-width: 360px;
+  position: relative;
+
+  @media (max-width: 900px) {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 36px 10px 12px;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* The × button below replaces the browser's own clear cross. */
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+
+  button {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text);
+    background: none;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text-h);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+  }
+}
+
+.collection-search-empty {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .create-button {

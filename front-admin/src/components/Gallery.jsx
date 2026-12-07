@@ -15,6 +15,7 @@ export default function Gallery() {
     const [collections, setCollections] = useState([])
     const [photos, setPhotos] = useState([])
     const [selectedCollection, setSelectedCollection] = useState(null)
+    const [searchQuery, setSearchQuery] = useState('')
     const [loadingPhotos, setLoadingPhotos] = useState(false)
     // Counters of the background image processing of the selected collection (null until
     // the first poll answers). `pollNonce` restarts the polling after an action that
@@ -509,6 +510,8 @@ export default function Gallery() {
                     onSelectCollection={setSelectedCollection}
                     onCreateCollection={handleCreateCollection}
                     onChangeCollectionStatus={handleChangeCollectionStatus}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
                 />
             )}
         </div>
